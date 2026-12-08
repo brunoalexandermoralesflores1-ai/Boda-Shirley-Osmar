@@ -12,7 +12,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: #e9e8df; font-family: var(--sans); font-weight: 300; }
+body { margin: 0; color: var(--ink); background: #e9e8df; font-family: var(--sans); font-weight: 300; overflow: hidden;}
 .page-shell { max-width: 760px; margin: 0 auto; overflow: hidden; background: var(--paper); box-shadow: 0 0 35px #4b4a3c16; }
 .hero { min-height: 680px; padding: 80px 24px 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; isolation: isolate; background: radial-gradient(ellipse at 50% 48%, #fffefa 0%, var(--paper) 68%); }
 .hero:before, .hero:after { content: ""; position: absolute; width: 230px; height: 230px; border: 1px solid #aab09255; border-radius: 100% 0 100% 0; z-index: -1; transform: rotate(-28deg); }
