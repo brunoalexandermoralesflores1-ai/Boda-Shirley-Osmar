@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Colocar el número completo con código de país.
     // Ejemplo de formato: 519XXXXXXXX
 
-    const whatsappNumber = "";
+    const whatsappNumber = "51953211384";
 
     const rsvpLink = document.getElementById("rsvp-link");
     const rsvpNote = document.getElementById("rsvp-note");
@@ -189,14 +189,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (whatsappNumber.trim()) {
 
         const message = encodeURIComponent(
-            "¡Hola! Quiero confirmar mi asistencia al matrimonio de Shirley y Osmar."
+            "¡Hola! Quiero confirmar mi asistencia al matrimonio de Shirley y Osmar 💍❤️.\n\n" +
+            "Fecha: 16 de enero de 2027.\n\n" +
+            "¡Muchas gracias!"
         );
 
         rsvpLink.href =
             `https://wa.me/${whatsappNumber}?text=${message}`;
 
         rsvpLink.target = "_blank";
-        rsvpLink.rel = "noopener";
+        rsvpLink.rel = "noopener noreferrer";
 
         rsvpNote.textContent =
             "Confirma tu asistencia por WhatsApp.";
