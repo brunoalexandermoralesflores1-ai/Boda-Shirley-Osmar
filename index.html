@@ -11,7 +11,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body> 
+<!-- Pantalla de apertura -->
+<div id="opening-screen" class="opening-screen">
+    <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+
+        <div class="envelope-letter">
+            <span class="letter-small">Estás invitado a nuestra boda</span>
+            <h1>Shirley <span>&</span> Osmar</h1>
+            <p>16 · 01 · 2027</p>
+        </div>
+
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+
+        <div class="envelope-seal">S & O</div>
+    </div>
+
+    <p class="opening-message">
+        Tenemos algo especial para ti
+    </p>
+
+    <button id="open-invitation" class="open-button">
+        Abrir invitación
+        <span>♡</span>
+    </button>
+</div>
+
+<!-- Música de fondo -->
+<audio id="background-music" loop preload="auto">
+    <source src="assets/music/musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Control de música -->
+<button id="music-toggle" class="music-toggle" aria-label="Activar o pausar música">
+    ♫
+</button>
   <div class="page-shell">
     <header class="hero" id="inicio">
       <div class="botanical botanical-top" aria-hidden="true">❧</div>
@@ -21,7 +57,9 @@
       <p class="hero-subtitle">¡Nos casamos!</p>
       <div class="hero-rule"><span>✦</span></div>
       <p class="date-line">16 · 01 · 2027</p>
-      <a class="button button-outline" href="#invitacion">Abrir invitación <span>↓</span></a>
+      <a class="button button-outline" href="#invitacion">
+        Descubrir nuestra historia <span>↓</span>
+      </a>
       <div class="botanical botanical-bottom" aria-hidden="true">❧</div>
     </header>
 
@@ -40,6 +78,39 @@
           </div>
         </div>
       </section>
+
+      
+<!-- Galería de los novios -->
+<section class="section gallery-section reveal">
+    <p class="script-label">Nuestra historia</p>
+    <h2>Un amor para siempre</h2>
+
+    <div class="photo-gallery">
+
+        <div class="gallery-photo photo-large">
+            <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1000"
+                alt="Celebración de matrimonio"
+            >
+        </div>
+
+        <div class="gallery-photo">
+            <img
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800"
+                alt="Pareja de novios"
+            >
+        </div>
+
+        <div class="gallery-photo">
+            <img
+                src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800"
+                alt="Celebración romántica"
+            >
+        </div>
+
+    </div>
+</section>
+
 
       <section class="section family">
         <p class="script-label">Con la bendición de Dios y nuestros queridos padres</p>
