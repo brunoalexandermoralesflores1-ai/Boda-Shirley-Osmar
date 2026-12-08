@@ -98,3 +98,326 @@ h1, h2, h3, p { margin-top: 0; }
   .countdown { gap: 3px; }
   .countdown span { font-size: 8px; letter-spacing: .04em; }
 }
+
+/* =========================================
+   1. PANTALLA DE APERTURA
+========================================= */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background:
+        radial-gradient(circle, #fffefa, #e9e8d9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.opening-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope {
+    position: relative;
+    width: min(320px, 78vw);
+    height: 210px;
+    perspective: 1000px;
+    margin-bottom: 35px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d9d8c5;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #55553325;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 88%;
+    height: 90%;
+    left: 6%;
+    top: 5%;
+    background: #fffefa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+    transition: transform 1.3s ease;
+    padding: 15px;
+}
+
+.letter-small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.envelope-letter h1 {
+    font: 42px "Great Vibes", cursive;
+    color: #858b62;
+    margin: 12px 0;
+}
+
+.envelope-letter h1 span {
+    font: 22px "Cormorant Garamond", serif;
+}
+
+.envelope-letter p {
+    font: 13px "Montserrat", sans-serif;
+    letter-spacing: 3px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #a9ae8b;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 4;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e6e4d4;
+    clip-path: polygon(0 100%, 0 0, 50% 55%, 100% 0, 100% 100%);
+    z-index: 3;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 5;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #858b62;
+    color: white;
+    display: grid;
+    place-items: center;
+    font: 18px "Cormorant Garamond", serif;
+    transition: opacity .4s ease;
+}
+
+/* Animación de apertura */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+}
+
+.envelope.open .envelope-letter {
+    transform: translateY(-125px);
+}
+
+.opening-message {
+    font: 25px "Great Vibes", cursive;
+    color: #858b62;
+    margin: 0 0 18px;
+}
+
+.open-button {
+    background: #858b62;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    cursor: pointer;
+    font: 10px "Montserrat", sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all .3s ease;
+}
+
+.open-button:hover {
+    background: #70764e;
+    transform: translateY(-3px);
+}
+
+.open-button span {
+    margin-left: 8px;
+    font-size: 15px;
+}
+
+/* =========================================
+   2. ANIMACIONES AL DESPLAZARSE
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Variantes de entrada */
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 1s ease;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 1s ease;
+}
+
+.reveal-left.visible,
+.reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================================
+   3. GALERÍA FOTOGRÁFICA
+========================================= */
+
+.gallery-section {
+    background: #f8f7f0;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-width: 550px;
+    margin: 35px auto 0;
+}
+
+.gallery-photo {
+    height: 230px;
+    overflow: hidden;
+    border: 5px solid white;
+    box-shadow: 0 5px 18px #55553318;
+}
+
+.gallery-photo.photo-large {
+    grid-column: span 2;
+    height: 340px;
+}
+
+.gallery-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.gallery-photo:hover img {
+    transform: scale(1.07);
+}
+
+/* =========================================
+   4. CONTROL DE MÚSICA
+========================================= */
+
+.music-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 22px;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #aab092;
+    background: #858b62;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #0002;
+    display: none;
+}
+
+.music-toggle.active {
+    display: block;
+    animation: musicPulse 2s infinite;
+}
+
+.music-toggle.playing {
+    animation: musicRotate 5s linear infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 #858b6240;
+    }
+    50% {
+        box-shadow: 0 0 0 10px #858b6200;
+    }
+}
+
+@keyframes musicRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   5. AJUSTES PARA CELULARES
+========================================= */
+
+@media (max-width: 520px) {
+    .envelope {
+        width: 280px;
+        height: 185px;
+    }
+
+    .envelope.open .envelope-letter {
+        transform: translateY(-105px);
+    }
+
+    .gallery-photo {
+        height: 170px;
+    }
+
+    .gallery-photo.photo-large {
+        height: 250px;
+    }
+
+    .music-toggle {
+        width: 44px;
+        height: 44px;
+        bottom: 18px;
+        right: 15px;
+    }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
