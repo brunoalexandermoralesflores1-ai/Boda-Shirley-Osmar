@@ -1,14 +1,27 @@
- :root {
-  --paper: #f8f7f0;
-  --paper-deep: #efeee3;
-  --ink: #555844;
-  --olive: #858b62;
-  --olive-dark: #70764e;
-  --muted: #858477;
-  --line: #d9d8c9;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --script: "Great Vibes", cursive;
-  --sans: "Montserrat", Arial, sans-serif;
+:root {
+    /* Fondos */
+    --paper: #F8F2ED;
+    --paper-deep: #F1E6DF;
+
+    /* Textos */
+    --ink: #665C57;
+    --muted: #93847C;
+
+    /* Paleta de boda */
+    --olive: #A9AC78;
+    --olive-dark: #85895B;
+    --peach: #E8B99D;
+    --peach-dark: #D7A587;
+    --lavender: #B9AEC5;
+    --pink: #E9B7C9;
+
+    /* Detalles */
+    --line: #E1D3C9;
+
+    /* Tipografías */
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --script: "Great Vibes", cursive;
+    --sans: "Montserrat", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -419,5 +432,119 @@ h1, h2, h3, p { margin-top: 0; }
     html {
         scroll-behavior: auto;
     }
+}
+
+/* NUEVA PALETA PARA EL SOBRE */
+
+.opening-screen {
+    background:
+        radial-gradient(
+            circle,
+            #FFFCF8 0%,
+            #F8F2ED 65%,
+            #EDE1D7 100%
+        );
+}
+
+.envelope-back {
+    background: #E8B99D;
+}
+
+.envelope-letter {
+    background: #FFFCF8;
+}
+
+.envelope-letter h1 {
+    color: #A9AC78;
+}
+
+.envelope-flap {
+    background: #A9AC78;
+}
+
+.envelope-front {
+    background: #E8B99D;
+}
+
+.envelope-seal {
+    background: #B9AEC5;
+    color: white;
+}
+
+.open-button {
+    background: #A9AC78;
+}
+
+.open-button:hover {
+    background: #85895B;
+}
+
+/* BOTONES */
+.button-solid {
+    background: var(--olive);
+    color: white;
+}
+
+.button-solid:hover {
+    background: var(--olive-dark);
+}
+
+.button-outline {
+    border-color: var(--olive);
+    color: var(--olive-dark);
+}
+
+/* TÍTULOS Y DETALLES */
+.script-label {
+    color: var(--peach-dark);
+}
+
+.hero h1,
+.footer h2 {
+    color: var(--olive);
+}
+
+.hero-rule {
+    border-color: var(--line);
+    color: var(--peach);
+}
+
+/* CUENTA REGRESIVA */
+.countdown strong {
+    color: var(--olive-dark);
+}
+
+.countdown-wrap .small-caps {
+    color: var(--peach-dark);
+}
+
+/* LÍNEA DE TIEMPO */
+.timeline-icon {
+    border-color: var(--peach);
+    color: var(--olive-dark);
+}
+
+.timeline:before {
+    background: var(--peach);
+}
+
+/* GALERÍA */
+.gallery-photo {
+    border-color: #FFFCF8;
+}
+
+/* MÚSICA */
+.music-toggle {
+    background: var(--olive);
+    border-color: var(--peach);
+}
+
+/* DECORACIÓN */
+.botanical {
+    color: var(--olive);
+}
+
+.footer-ornament {
+    color: var(--peach-dark);
 }
 
